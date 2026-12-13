@@ -6,7 +6,6 @@
 
 soong_namespace {
     imports: [
-        "hardware/qcom-caf/common/libqti-perfd-client",
         "hardware/qcom-caf/msm8953",
         "vendor/qcom/opensource/display",
     ],

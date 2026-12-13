@@ -22,6 +22,9 @@ genfscon sysfs /devices/platform/soc/soc:qcom,camera-flash/leds                 
 # Extcon
 genfscon sysfs /devices/platform/soc/soc:qcom,mdss_wb_panel/extcon                                                                    u:object_r:sysfs_extcon:s0
 
+# Power HAL: /sys/class/kgsl/kgsl-3d0 links to this device
+genfscon sysfs /devices/platform/soc/1c00000.qcom,kgsl-3d0                                                                                                  u:object_r:sysfs_kgsl:s0
+
 # Input / Sensors
 genfscon sysfs /devices/platform/soc/soc:gpio_keys/input                                                                              u:object_r:sysfs_input:s0
 genfscon sysfs /devices/virtual/input                                                                                                 u:object_r:sysfs_input:s0

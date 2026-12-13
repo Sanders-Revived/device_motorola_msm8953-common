@@ -2,3 +2,17 @@ r_dir_file(hal_power_default, debugfs_wlan)
 r_dir_file(hal_power_default, sysfs_graphics)
 r_dir_file(hal_power_default, sysfs_input)
 r_dir_file(hal_power_default, sysfs_sensor)
+
+# power-libperfmgr (powerhint.json)
+allow hal_power_default device_latency:chr_file rw_file_perms;
+allow hal_power_default sysfs_kgsl:dir search;
+allow hal_power_default sysfs_kgsl:lnk_file read;
+allow hal_power_default sysfs_kgsl:file rw_file_perms;
+
+# ADPF: set the per-thread uclamp boosts of other processes
+# (mlstrustedsubject: MLS would otherwise deny setsched on apps,
+# which run with per-app categories)
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default system_server:process setsched;
