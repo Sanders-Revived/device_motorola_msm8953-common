@@ -1,10 +1,9 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-DEVICE_PATH := device/motorola/sanders
+COMMON_PATH := device/motorola/msm8953-common
 
-# Assertions
-TARGET_OTA_ASSERT_DEVICE := sanders
+# Platform
 BOARD_VENDOR := motorola
 
 # Architecture
@@ -49,31 +48,25 @@ BOARD_NO_CHARGER_LED := true
 # Dedicated msm8953 HAL
 TARGET_ENFORCES_QSSI := true
 
-# Display
-TARGET_SCREEN_DENSITY := 420
-
 # GPS
 BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
 LOC_HIDL_VERSION := 4.0
 
 # HIDL
-DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml \
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(COMMON_PATH)/configs/vintf/framework_compatibility_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 
 # Kernel
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.usbconfigfs=true
 BOARD_KERNEL_CMDLINE += loop.max_part=7 androidboot.bootdevice=7824900.sdhci androidboot.boot_devices=soc/7824900.sdhci lpm_levels.sleep_disabled=1
-BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_SEPARATED_DT := true
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_OFFSET := 0x01000000
-BOARD_KERNEL_RAMDISK_OFFSET := 0x01000000
-BOARD_MKBOOTIMG_ARGS := --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_RAMDISK_USE_XZ := true
 
 TARGET_KERNEL_CLANG_VERSION := r596125
@@ -89,13 +82,8 @@ KERNEL_CROSS_COMPILE = \
     HOSTCC=$(KERNEL_LLVM_BIN)/clang HOSTCXX=$(KERNEL_LLVM_BIN)/clang++ \
     HOSTLD=$(KERNEL_LLVM_BIN)/ld.lld HOSTAR=$(KERNEL_LLVM_BIN)/llvm-ar
 
-TARGET_KERNEL_CONFIG := sanders_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := sanders_recovery_defconfig
 TARGET_KERNEL_SOURCE := kernel/motorola/msm8953
 TARGET_KERNEL_VERSION := 4.9
-
-# Keymaster
-TARGET_PROVIDES_KEYMASTER := true
 
 # Lights
 TARGET_PROVIDES_LIBLIGHT := true
@@ -104,69 +92,27 @@ TARGET_PROVIDES_LIBLIGHT := true
 TARGET_SUPPORTS_OMX_SERVICE := true
 TARGET_USES_ION := true
 
-# Metadata
-BOARD_USES_METADATA_PARTITION := true
-BOARD_SUPER_PARTITION_METADATA_DEVICE := system
-
-# NFC
-NXP_CHIP_TYPE := PN551
-
-# Partitions - Sizes
-BOARD_FLASH_BLOCK_SIZE := 131072
-BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
-BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 21073920
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 25614597120
-
-TARGET_COPY_OUT_ODM := odm
-TARGET_COPY_OUT_PRODUCT := product
+# Partitions - Copy out & Filesystem Types
 TARGET_COPY_OUT_SYSTEM := system
-TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 
-# Partitions - Filesystem Types
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
 TARGET_FS_CONFIG_GEN := \
-    $(DEVICE_PATH)/configs/config.fs \
-    $(DEVICE_PATH)/configs/mot_aids.fs
-
-# Partitions - Retrofit Dynamic Partitions
-BOARD_SUPER_PARTITION_BLOCK_DEVICES := system oem
-BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := product system system_ext vendor odm
-
-BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 4294967296
-BOARD_SUPER_PARTITION_OEM_DEVICE_SIZE := 805306368
-BOARD_SUPER_PARTITION_SIZE := 5100273664
-BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 5096079360 # BOARD_SUPER_PARTITION_SIZE - 4MB
-
-ifneq ($(WITH_GMS),true)
-BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 392265885
-BOARD_SYSTEMIMAGE_EXTFS_INODE_COUNT := -1
-BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 137264995
-endif
+    $(COMMON_PATH)/configs/config.fs \
+    $(COMMON_PATH)/configs/mot_aids.fs
 
 # Root
-BOARD_ROOT_EXTRA_FOLDERS := persist
 BOARD_ROOT_EXTRA_SYMLINKS := \
     /mnt/vendor/persist:/persist
 
 # Properties
-TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
-TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
-
-# Recovery
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
+TARGET_ODM_PROP += $(COMMON_PATH)/properties/odm.prop
+TARGET_PRODUCT_PROP += $(COMMON_PATH)/properties/product.prop
+TARGET_VENDOR_PROP += $(COMMON_PATH)/properties/vendor.prop
 
 # RIL
 ENABLE_VENDOR_RIL_SERVICE := true
@@ -179,11 +125,8 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
-
-# Release tools
-TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 
 # Treble
 PRODUCT_FULL_TREBLE_OVERRIDE := true
@@ -195,10 +138,11 @@ BOARD_WLAN_DEVICE := qcwcn
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_qcwcn
 PRODUCT_VENDOR_MOVE_ENABLED := true
-WIFI_DRIVER_STATE_CTRL_PARAM := "/sys/module/wlan/parameters/fwpath"
-WIFI_DRIVER_STATE_OFF := ""
-WIFI_DRIVER_STATE_ON := ""
+WIFI_DRIVER_FW_PATH_AP := "ap"
+WIFI_DRIVER_FW_PATH_P2P := "p2p"
+WIFI_DRIVER_FW_PATH_STA := "sta"
 WIFI_HAL_INTERFACE_COMBINATIONS := {{{STA}, 1}, {{AP}, 1}}, {{{STA}, 1}, {{P2P}, 1}}
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
+WPA_SUPPLICANT_VERSION := VER_0_8_X
 
-include vendor/motorola/sanders/BoardConfigVendor.mk
+include vendor/motorola/msm8953-common/BoardConfigVendor.mk

@@ -1,6 +1,0 @@
-runtime_resource_overlay {
-    name: "FrameworksResSanders",
-    theme: "FrameworksResSanders",
-    vendor: true,
-    aaptflags: ["--keep-raw-values"],
-}

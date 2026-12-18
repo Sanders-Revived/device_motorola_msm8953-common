@@ -1,5 +1,0 @@
-runtime_resource_overlay {
-    name: "TelephonyResSanders",
-    theme: "TelephonyResSanders",
-    vendor: true,
-}

@@ -42,12 +42,6 @@ sh_binary {
 }
 
 // Init configuration files
-prebuilt_etc {
-    name: "init.sanders.rc",
-    src: "etc/init.sanders.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
 
 prebuilt_etc {
     name: "init.hidl.sensor.rc",
@@ -59,13 +53,6 @@ prebuilt_etc {
 prebuilt_etc {
     name: "init.mmi.chipset.rc",
     src: "etc/init.mmi.chipset.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "init.mmi.overlay.rc",
-    src: "etc/init.mmi.overlay.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
@@ -110,12 +97,4 @@ prebuilt_etc {
     filename: "ueventd.rc",
     src: "root/ueventd.qcom.rc",
     vendor: true,
-}
-
-// fstab
-prebuilt_etc {
-    name: "fstab.qcom",
-    src: "etc/fstab.qcom",
-    vendor: true,
-    ramdisk_available: true,
 }

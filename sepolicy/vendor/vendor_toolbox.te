@@ -42,7 +42,6 @@ allow vendor_toolbox {
     rfs_shared_hlos_file
     sensors_persist_file
     unlabeled
-    vendor_persist_mmi_file
 }:dir { r_dir_perms setattr };
 
 allow vendor_toolbox {

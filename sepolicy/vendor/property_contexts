@@ -8,7 +8,6 @@ ro.boot.secure_hardware    u:object_r:moto_boot_prop:s0
 ro.boot.radio              u:object_r:moto_boot_prop:s0
 ro.boot.device             u:object_r:moto_boot_prop:s0
 ro.boot.dualsim            u:object_r:moto_boot_prop:s0
-ro.boot.hardware.sku       u:object_r:moto_boot_prop:s0
 ro.boot.carrier            u:object_r:moto_boot_prop:s0
 ro.boot.cid                u:object_r:moto_boot_prop:s0
 ro.boot.fsg-id             u:object_r:moto_boot_prop:s0
@@ -86,10 +85,6 @@ ro.hw.radio                u:object_r:vendor_radio_prop:s0
 # RIL
 ro.vendor.ril.svlte1x      u:object_r:vendor_radio_prop:s0
 ro.vendor.ril.svdo         u:object_r:vendor_radio_prop:s0
-
-# Fingerprint
-fpc_kpi                    u:object_r:vendor_fp_prop:s0
-false_touch_quality        u:object_r:vendor_fp_prop:s0
 
 # Sensor
 sensors.capsense.loopback  u:object_r:moto_sensor_prop:s0

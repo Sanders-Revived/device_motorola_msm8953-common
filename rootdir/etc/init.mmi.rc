@@ -142,10 +142,6 @@ on post-fs-data
     # NFC vendor data
     mkdir /data/vendor/nfc 0770 nfc nfc
 
-    # Required by FingerPrint Cards (FPC) via init so we don't need to give qseecomd or fingerprintd permissions to create them
-    mkdir /data/vendor/fpc 0700 system system
-    mkdir /data/vendor/.fps 0770 system vendor_fingerp
-
 on boot
     # MOTO, NJH348, IKHALFMWK-1864, change system max tcp buffer sizes based on RAT changes
     # Define system changable TCP buffer max values

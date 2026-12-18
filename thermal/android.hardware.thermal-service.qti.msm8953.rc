@@ -1,4 +1,4 @@
-service vendor.thermal-hal-sanders /vendor/bin/hw/android.hardware.thermal-service.qti.sanders
+service vendor.thermal-hal-msm8953 /vendor/bin/hw/android.hardware.thermal-service.qti.msm8953
     interface aidl android.hardware.thermal.IThermal/default
     class hal
     user root

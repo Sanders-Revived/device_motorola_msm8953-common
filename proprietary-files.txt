@@ -1,15 +1,6 @@
 # deen_sprout package version: QPKS30.54-22-21
 # sanders_retail package version: OPSS28.65-36-11-4
 
-# ACDB - from sanders_retail
-vendor/etc/acdbdata/Bluetooth_cal.acdb
-vendor/etc/acdbdata/General_cal.acdb
-vendor/etc/acdbdata/Global_cal.acdb
-vendor/etc/acdbdata/Handset_cal.acdb
-vendor/etc/acdbdata/Hdmi_cal.acdb
-vendor/etc/acdbdata/Headset_cal.acdb
-vendor/etc/acdbdata/Speaker_cal.acdb
-
 # ADSP - from deen_sprout
 vendor/bin/adsprpcd
 vendor/lib/libfastcvopt.so
@@ -56,6 +47,19 @@ vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.1.so
 # DPM - from LA.UM.10.6.2.r1-02500-89xx.0
 system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so|bdad0648fa9099bbd8082fa40064116b4f06d1d8
 system_ext/lib64/libdpmframework.so|90c7c6bc5bb70bc5b3124349c22a6c40bbcdc227
+
+# Camera-firmware
+vendor/firmware/cpp_firmware_v1_1_1.fw
+vendor/firmware/cpp_firmware_v1_1_6.fw
+vendor/firmware/cpp_firmware_v1_2_0.fw
+vendor/firmware/cpp_firmware_v1_4_0.fw
+vendor/firmware/cpp_firmware_v1_5_0.fw
+vendor/firmware/cpp_firmware_v1_5_1.fw
+vendor/firmware/cpp_firmware_v1_5_2.fw
+vendor/firmware/cpp_firmware_v1_6_0.fw
+vendor/firmware/cpp_firmware_v1_8_0.fw
+vendor/firmware/cpp_firmware_v1_10_0.fw
+vendor/firmware/cpp_firmware_v1_12_0.fw
 
 # CNE - from LA.UM.10.6.2.r1-02500-89xx.0
 system_ext/lib64/com.quicinc.cne.api@1.0.so|a6e7ece2184c5d0fe627b5f93c5c74bc7ecfb8ea
@@ -128,197 +132,6 @@ vendor/lib64/vendor.qti.hardware.slmadapter@1.0.so|6844e1cc0e1fe004faa727b0fa32a
 vendor/lib64/vendor.qti.latency@2.0.so|e4999e70c2de493ddd1e4ea4c9ee1e5608e6ceb4
 vendor/lib64/vendor.qti.latency@2.1.so|a567f57908904a44264449a326990b6bc2614509
 
-# Camera - from sanders_retail
-vendor/lib/lib_mot_app6_metadata.so
-vendor/lib/lib_mot_led_calibration.so
-vendor/lib/lib_motsensorlistener.so
-vendor/lib/libchromaflash.so
-vendor/lib/libflash_aw3641.so
-vendor/lib/libflash_pmic.so
-vendor/lib/libgralloc1.so
-vendor/lib/libjpegdhw.so
-vendor/lib/libjpegdmahw.so
-vendor/lib/libjpegehw.so
-vendor/lib/libmmjpeg.so
-vendor/lib/libmmqjpeg_codec.so
-vendor/lib/libmmqjpegdma.so
-vendor/lib/libmot_afd.so
-vendor/lib/libmot_lux_standardization.so
-vendor/lib/libmotimager_utils.so
-vendor/lib/libmotocalibration.so
-vendor/lib/liboptizoom.so
-vendor/lib/libqomx_jpegdec.so
-vendor/lib/libqomx_jpegenc.so
-vendor/lib/libqomx_jpegenc_pipe.so
-vendor/lib/libremosaic_daemon.so
-vendor/lib/libseemore.so
-vendor/lib/libubifocus.so
-vendor/lib/libvideoutils.so
-
-# Camera - from deen_sprout
-vendor/lib/libmot_gpu_mapper.so
-
-# Camera-actuators - from sanders_retail
-vendor/lib/libactuator_mot_ak7371_bear.so
-vendor/lib/libactuator_mot_ak7371_mono.so
-
-# Camera-bin - from sanders_retail
-vendor/bin/mm-qcamera-daemon
-
-# Camera-chromatix - from sanders_retail
-vendor/lib/libchromatix_mot_s5k3l8_bear_common.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_hfr_120.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_hfr_60.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_liveshot.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_preview.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_snapshot.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_snapshot_custom.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_snapshot_downscale.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_cpp_video.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_default_preview_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_default_video_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_hfr_120.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_hfr_120_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_hfr_60.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_hfr_60_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_postproc.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_preview.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_snapshot.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_zsl_preview_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_bear_zsl_video_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_common.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_hfr_120.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_liveshot.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_preview.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_snapshot.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_snapshot_custom.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_snapshot_downscale.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_cpp_video.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_default_preview_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_default_video_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_hfr_120.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_hfr_120_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_postproc.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_preview.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_snapshot.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_zsl_preview_3a.so
-vendor/lib/libchromatix_mot_s5k3l8_mono_zsl_video_3a.so
-vendor/lib/libchromatix_s5k4h8_common.so
-vendor/lib/libchromatix_s5k4h8_cpp_hfr_120.so
-vendor/lib/libchromatix_s5k4h8_cpp_liveshot.so
-vendor/lib/libchromatix_s5k4h8_cpp_preview.so
-vendor/lib/libchromatix_s5k4h8_cpp_snapshot.so
-vendor/lib/libchromatix_s5k4h8_cpp_snapshot_custom.so
-vendor/lib/libchromatix_s5k4h8_cpp_video_full.so
-vendor/lib/libchromatix_s5k4h8_hfr_120.so
-vendor/lib/libchromatix_s5k4h8_hfr_120_3a.so
-vendor/lib/libchromatix_s5k4h8_postproc.so
-vendor/lib/libchromatix_s5k4h8_snapshot.so
-vendor/lib/libchromatix_s5k4h8_video_full.so
-vendor/lib/libchromatix_s5k4h8_zsl_preview_3a.so
-vendor/lib/libchromatix_s5k4h8_zsl_video_3a.so
-
-# Camera-firmware - from sanders_retail
-vendor/firmware/cpp_firmware_v1_10_0.fw
-vendor/firmware/cpp_firmware_v1_12_0.fw
-vendor/firmware/cpp_firmware_v1_1_1.fw
-vendor/firmware/cpp_firmware_v1_1_6.fw
-vendor/firmware/cpp_firmware_v1_2_0.fw
-vendor/firmware/cpp_firmware_v1_4_0.fw
-vendor/firmware/cpp_firmware_v1_5_0.fw
-vendor/firmware/cpp_firmware_v1_5_1.fw
-vendor/firmware/cpp_firmware_v1_5_2.fw
-vendor/firmware/cpp_firmware_v1_6_0.fw
-vendor/firmware/cpp_firmware_v1_8_0.fw
-
-# Camera-sensors - from sanders_retail
-vendor/lib/libllvd_smore.so
-vendor/lib/libmmcamera2_c2d_module.so
-vendor/lib/libmmcamera2_cpp_module.so
-vendor/lib/libmmcamera2_dcrf.so
-vendor/lib/libmmcamera2_frame_algorithm.so
-vendor/lib/libmmcamera2_iface_modules.so
-vendor/lib/libmmcamera2_imglib_modules.so
-vendor/lib/libmmcamera2_is.so
-vendor/lib/libmmcamera2_isp_modules.so
-vendor/lib/libmmcamera2_mct.so
-vendor/lib/libmmcamera2_mct_shimlayer.so
-vendor/lib/libmmcamera2_pp_buf_mgr.so
-vendor/lib/libmmcamera2_pproc_modules.so
-vendor/lib/libmmcamera2_q3a_core.so
-vendor/lib/libmmcamera2_sensor_modules.so
-vendor/lib/libmmcamera2_stats_algorithm.so
-vendor/lib/libmmcamera2_stats_modules.so
-vendor/lib/libmmcamera_cac3_lib.so
-vendor/lib/libmmcamera_chromaflash_lib.so
-vendor/lib/libmmcamera_dbg.so
-vendor/lib/libmmcamera_dcrf_lib.so
-vendor/lib/libmmcamera_dummyalgo.so
-vendor/lib/libmmcamera_eebinparse.so
-vendor/lib/libmmcamera_eeprom_util.so
-vendor/lib/libmmcamera_eztune_module.so
-vendor/lib/libmmcamera_facedetection_lib.so
-vendor/lib/libmmcamera_faceproc.so;DISABLE_CHECKELF
-vendor/lib/libmmcamera_gt24c64_bear_eeprom.so
-vendor/lib/libmmcamera_gt24c64_mono_eeprom.so
-vendor/lib/libmmcamera_hdr_gb_lib.so
-vendor/lib/libmmcamera_imglib.so
-vendor/lib/libmmcamera_isp_abf40.so
-vendor/lib/libmmcamera_isp_bcc40.so
-vendor/lib/libmmcamera_isp_be_stats44.so
-vendor/lib/libmmcamera_isp_bf_stats47.so
-vendor/lib/libmmcamera_isp_bg_stats44.so
-vendor/lib/libmmcamera_isp_bhist_stats44.so
-vendor/lib/libmmcamera_isp_bpc40.so
-vendor/lib/libmmcamera_isp_chroma_enhan40.so
-vendor/lib/libmmcamera_isp_chroma_suppress40.so
-vendor/lib/libmmcamera_isp_clamp_encoder40.so
-vendor/lib/libmmcamera_isp_clamp_video40.so
-vendor/lib/libmmcamera_isp_clamp_viewfinder40.so
-vendor/lib/libmmcamera_isp_color_correct40.so
-vendor/lib/libmmcamera_isp_color_xform_encoder40.so
-vendor/lib/libmmcamera_isp_color_xform_viewfinder40.so
-vendor/lib/libmmcamera_isp_cs_stats44.so
-vendor/lib/libmmcamera_isp_demosaic40.so
-vendor/lib/libmmcamera_isp_demux40.so
-vendor/lib/libmmcamera_isp_fovcrop_encoder40.so
-vendor/lib/libmmcamera_isp_fovcrop_viewfinder40.so
-vendor/lib/libmmcamera_isp_gamma40.so
-vendor/lib/libmmcamera_isp_ihist_stats44.so
-vendor/lib/libmmcamera_isp_linearization40.so
-vendor/lib/libmmcamera_isp_ltm44.so
-vendor/lib/libmmcamera_isp_luma_adaptation40.so
-vendor/lib/libmmcamera_isp_mce40.so
-vendor/lib/libmmcamera_isp_mesh_rolloff40.so
-vendor/lib/libmmcamera_isp_rs_stats44.so
-vendor/lib/libmmcamera_isp_scaler_encoder44.so
-vendor/lib/libmmcamera_isp_scaler_viewfinder44.so
-vendor/lib/libmmcamera_isp_sce40.so
-vendor/lib/libmmcamera_isp_sub_module.so
-vendor/lib/libmmcamera_isp_template.so
-vendor/lib/libmmcamera_isp_wb40.so
-vendor/lib/libmmcamera_l4h8f20_eeprom.so
-vendor/lib/libmmcamera_llvd.so
-vendor/lib/libmmcamera_mot_s5k3l8_bear.so
-vendor/lib/libmmcamera_mot_s5k3l8_mono.so
-vendor/lib/libmmcamera_optizoom_lib.so
-vendor/lib/libmmcamera_paaf_lib.so
-vendor/lib/libmmcamera_pdaf.so
-vendor/lib/libmmcamera_pdafcamif.so
-vendor/lib/libmmcamera_ppbase_module.so
-vendor/lib/libmmcamera_ppeiscore.so
-vendor/lib/libmmcamera_quadracfa.so
-vendor/lib/libmmcamera_s5k4h8.so
-vendor/lib/libmmcamera_stillmore_lib.so
-vendor/lib/libmmcamera_sw2d_lib.so
-vendor/lib/libmmcamera_thread_services.so
-vendor/lib/libmmcamera_tintless_algo.so
-vendor/lib/libmmcamera_tintless_bg_pca_algo.so
-vendor/lib/libmmcamera_trueportrait_lib.so
-vendor/lib/libmmcamera_ubifocus_lib.so
-vendor/lib/libmmcamera_vstab_module.so
-vendor/lib/libtrueportrait.so
-
 # Charger - from deen_sprout
 vendor/bin/hvdcp_opti
 
@@ -332,7 +145,6 @@ vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml
 vendor/lib64/libwvhidl.so|88780dbc2e14e4e1ff6171085fa0b37fbc8d64f2
 
 # DRM - from LA.UM.9.6.2.r1-04200-89xx.0
-vendor/bin/qseecomd|12fde638ad4528c06fe336342862fd0ffc033dd0
 vendor/lib/libQSEEComAPI.so|961b8c99bf5d2a53b607cebf399fbdafb48c9bc6
 vendor/lib64/libGPreqcancel.so|d851bcc3e1b982d8403dc86921c5dd9274f71dc5
 vendor/lib64/libGPreqcancel_svc.so|760427f2139aec09a74b50a80153e461fbc6b272
@@ -354,32 +166,8 @@ vendor/lib64/libssd.so|6dcbfc531e69a3c7eeaf21e85ac0202b8fa82d55
 vendor/lib64/libops.so|b2223e64db9d8f84262da7a8621013d3c63b6c98
 vendor/lib64/libspl.so|0fa8c0711f72fc8a914dce044cf8dddd79ee62e1
 
-# Display-calibration
-vendor/etc/qdcm_calib_data_mipi_mot_vid_djn_1080p_550.xml
-vendor/etc/qdcm_calib_data_mipi_mot_vid_tianma_1080p_550.xml
-
-# Display-panels
-vendor/firmware/focaltech-biel-ft5436-06-0001-sanders.bin
-vendor/firmware/focaltech-djn-ft5436-02-0001-sanders.bin
-vendor/firmware/focaltech-toptouch-ft5436-0a-0001-sanders.bin
-
-# DTV (ISDB-T)
-product/app/DTVPlayer/DTVPlayer.apk|3f406169f5b32a7a64095af996f8140243795add
-product/app/DTVService/DTVService.apk|6524e775b94dfdc4aac282b43d90f37506942bb3
-product/etc/permissions/sku_XT1802/com.motorola.hardware.dtv.xml|61586f6ebec246762ce0f1f2d8e2e2ad2db87a81
-product/etc/permissions/sku_XT1802/mot_dtv_permissions.xml|e0eefd7aae374919549a4523d4eea76c9e8f2bd3
-vendor/lib/modules/isdbt.ko|8799cc6c2ec905c1134d23fd5b6d1fb6c4e4784e
-
-product/lib64/libdtvhal.so|f2ac1307ed9dbe3da1b3a1da5b947da1b085b62c
-product/lib64/libdtvtuner.so|1667ff29c199f9ae9abe1d57f9a43300ab594b07
-
 # FM - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
 vendor/lib64/vendor.qti.hardware.fm@1.0.so|a7c3fdcdfdf2d982b04baa89e0e4dc5f5d505bf7
-
-# Fingerprint
-vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-fpcservice|615061720c7da889c92e38c197042a2a32ca071d|29a4f771d34fcc1cacecb117da2ef2d05a751fcb
-vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc|7574aa1db5fc0a8343cdd8910e62994d650fbe59|7574aa1db5fc0a8343cdd8910e62994d650fbe59
-vendor/lib/com.fingerprints.extension@1.0_vendor.so|8d367c200fb1bc6e6e1cde06008c783d3873caf7|f2fc9d60f97583ae2accbcaed7fb4c7a90cea3fe
 
 # GPS - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
 vendor/bin/loc_launcher
@@ -416,8 +204,6 @@ vendor/lib64/vendor.qti.hardware.qccsyshal@1.0.so
 vendor/lib64/libizat_client_api.so|a82d387c3095f8b8c48d4e0e076c28412a752ecf
 vendor/lib64/libizat_core.so|a81c4da66d0e03aa5e9088807b2a56d015bc036b
 
-# Gatekeeper - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
-vendor/lib64/hw/gatekeeper.msm8953.so
 
 # Graphics - SDM - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
 vendor/lib64/libscalar.so|fb38a16b3c082a8cb861905c32dff71187dca2b7
@@ -467,11 +253,8 @@ vendor/firmware/a530v3_gpmu.fw2|0a2f6f450231673d75ba39e5d28776db3becf810
 vendor/firmware/a530v3_seq.fw2|8963a53acc689725dee4b22881a4dd4b80e5def8
 vendor/firmware/a540_gpmu.fw2|3530f10b4825a3b08c79e0bcfaf6471ec8422f24
 
-# Keystore - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
-vendor/lib64/hw/keystore.msm8953.so
 
 # Media - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
-vendor/etc/seccomp_policy/mediacodec.policy|3dec19ed56099a36b44cc72ad04ab23b9cc22ace
 vendor/etc/seccomp_policy/mediaextractor.policy|4234a844e9b1aef37397c8cfbd19566966ecd622
 vendor/lib/libvqzip.so|c56eaffef2066339493fa6810930e58556891027
 
@@ -583,7 +366,6 @@ vendor/bin/qrtr-cfg|cc7b2820533b024bd77abce5115809759f7b24d4
 vendor/bin/qrtr-lookup|101f831aa5ff397cd73f12d3b34ff153a312769e
 vendor/bin/qrtr-ns|b90fddc1086432f3df12fb6b4d0136a0cda55169
 vendor/bin/qti|6ed96b3301dce4fca1247d97603730edbc43f2bd
-vendor/bin/rmt_storage|6d9f85a43885e351b57108bed4f7f15a7dac335b
 vendor/bin/tftp_server|a14aeddecfc8fae8e386d68b07d6536c8c0d02b7
 vendor/etc/data/dsi_config.xml|85f76668d6b6f87402c534f284c286676edefa93
 vendor/etc/data/netmgr_config.xml|d8b0fc8ed7902f687d460bc776971a1642ba9d88
