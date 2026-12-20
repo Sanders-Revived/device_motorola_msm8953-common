@@ -29,29 +29,77 @@
 
 echo 1 > /proc/sys/net/ipv6/conf/default/accept_ra_defrtr
 
-#
-# Make modem config folder and copy firmware config to that folder for RIL
-#
-if [ -f /data/vendor/modem_config/ver_info.txt ]; then
-    prev_version_info=`cat /data/vendor/modem_config/ver_info.txt`
+# Stage MCFG profiles from FSG when modem_pr is unavailable.
+modem_config_dir=/data/vendor/modem_config
+mcfg_sw_dir=$modem_config_dir/mcfg_sw
+modem_info=/vendor/firmware_mnt/verinfo/ver_info.txt
+
+if [ ! -f "$modem_info" ] && [ -f /vendor/firmware_mnt/image/Ver_Info.txt ]; then
+    modem_info=/vendor/firmware_mnt/image/Ver_Info.txt
+fi
+
+if [ -f "$modem_config_dir/ver_info.txt" ]; then
+    prev_version_info=`cat "$modem_config_dir/ver_info.txt"`
 else
     prev_version_info=""
 fi
 
-cur_version_info=`cat /vendor/firmware_mnt/verinfo/ver_info.txt`
-if [ ! -f /vendor/firmware_mnt/verinfo/ver_info.txt -o "$prev_version_info" != "$cur_version_info" ]; then
-    # add W for group recursively before delete
-    chmod g+w -R /data/vendor/modem_config/*
-    rm -rf /data/vendor/modem_config/*
-    # preserve the read only mode for all subdir and files
-    cp --preserve=m -dr /vendor/firmware_mnt/image/modem_pr/mcfg/configs/* /data/vendor/modem_config
-    cp --preserve=m -d /vendor/firmware_mnt/verinfo/ver_info.txt /data/vendor/modem_config/
-    cp --preserve=m -d /vendor/firmware_mnt/image/modem_pr/mbn_ota.txt /data/vendor/modem_config/
-    # the group must be root, otherwise this script could not add "W" for group recursively
-    chown -hR radio.root /data/vendor/modem_config/*
+if [ -f "$modem_info" ]; then
+    cur_version_info=`cat "$modem_info"`
+else
+    cur_version_info=""
 fi
-chmod g-w /data/vendor/modem_config
-setprop ro.vendor.ril.mbn_copy_completed 1
+
+config_source=""
+config_target="$modem_config_dir"
+fsg_product=`getprop ro.product.device`
+
+if [ -z "$fsg_product" ]; then
+    fsg_product=`getprop ro.boot.product.device`
+fi
+
+if [ -d /vendor/firmware_mnt/image/modem_pr/mcfg/configs/mcfg_sw ]; then
+    config_source=/vendor/firmware_mnt/image/modem_pr/mcfg/configs
+elif [ -n "$fsg_product" ] && [ -d "/vendor/fsg/$fsg_product" ]; then
+    config_source="/vendor/fsg/$fsg_product"
+    config_target=$mcfg_sw_dir
+fi
+
+source_has_mbn=false
+if [ -n "$config_source" ] && [ -n "`find "$config_source" -name '*.mbn' -print 2>/dev/null | head -n 1`" ]; then
+    source_has_mbn=true
+fi
+
+installed_has_mbn=false
+if [ -n "`find "$mcfg_sw_dir" -name '*.mbn' -print 2>/dev/null | head -n 1`" ]; then
+    installed_has_mbn=true
+fi
+
+if [ "$source_has_mbn" = "true" ] && \
+        { [ "$installed_has_mbn" != "true" ] || [ "$prev_version_info" != "$cur_version_info" ]; }; then
+    # Do not erase a working configuration unless a usable source was found.
+    chmod g+w -R "$modem_config_dir"/* 2>/dev/null
+    rm -rf "$modem_config_dir"/*
+    mkdir -p "$config_target"
+
+    cp -rL "$config_source"/. "$config_target"/
+
+    if [ -f /vendor/firmware_mnt/image/modem_pr/mbn_ota.txt ]; then
+        cp /vendor/firmware_mnt/image/modem_pr/mbn_ota.txt "$modem_config_dir/"
+    fi
+
+    if [ -n "$cur_version_info" ]; then
+        printf '%s\n' "$cur_version_info" > "$modem_config_dir/ver_info.txt"
+    fi
+
+    # QCRIL runs as radio and needs to be able to read the staged tree.
+    chown -R radio.root "$modem_config_dir"/*
+fi
+
+if [ -n "`find "$mcfg_sw_dir" -name '*.mbn' -print 2>/dev/null | head -n 1`" ]; then
+    chmod g-w "$modem_config_dir"
+    setprop ro.vendor.ril.mbn_copy_completed 1
+fi
 
 # check build variant for printk logging
 # current default minimum boot-time-default

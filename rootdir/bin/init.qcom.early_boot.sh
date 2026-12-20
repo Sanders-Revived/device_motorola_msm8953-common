@@ -71,8 +71,13 @@ fi
 target=`getprop ro.board.platform`
 case "$target" in
     "msm8953")
-        if [ -f /vendor/firmware_mnt/verinfo/ver_info.txt ]; then
-            modem=`cat /vendor/firmware_mnt/verinfo/ver_info.txt |
+        modem_info=/vendor/firmware_mnt/verinfo/ver_info.txt
+        if [ ! -f "$modem_info" ] && [ -f /vendor/firmware_mnt/image/Ver_Info.txt ]; then
+            modem_info=/vendor/firmware_mnt/image/Ver_Info.txt
+        fi
+
+        if [ -f "$modem_info" ]; then
+            modem=`cat "$modem_info" |
                         sed -n 's/^[^:]*modem[^:]*:[[:blank:]]*//p' |
                         sed 's/.*TA.\(.*\)/\1/g' | cut -d \- -f 1`
             # In MSM8953 if meta version is greater than 2.1, need

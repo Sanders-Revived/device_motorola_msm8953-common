@@ -44,6 +44,11 @@ esac
 case "$baseband" in
     "msm" | "csfb" | "svlte2a" | "mdm" | "mdm2" | "dsda2" | "unknown" | "dsda3" | "sdm" | "sdx" | "sm6")
 
+    # Stage MBNs before QCRIL initializes.
+    if [ -x /vendor/bin/init.qcom.sh ]; then
+        /vendor/bin/init.qcom.sh
+    fi
+
     # For older modem packages launch ril-daemon.
     modem_info=/vendor/firmware_mnt/verinfo/ver_info.txt
     if [ ! -f "$modem_info" ] && [ -f /vendor/firmware_mnt/image/Ver_Info.txt ]; then
